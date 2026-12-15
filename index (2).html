@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Світ автомобілів</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:Arial,sans-serif; color:#f4f6fb; background:#101722; line-height:1.6; }
+    header { min-height:78vh; padding:28px 8%; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(90deg,rgba(8,14,24,.94),rgba(8,14,24,.55)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover; }
+    nav { position:absolute; top:0; left:0; right:0; padding:22px 8%; display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-weight:800; letter-spacing:2px; color:#ffb703; }
+    nav a { color:white; text-decoration:none; margin-left:22px; font-size:14px; }
+    .eyebrow { color:#ffb703; text-transform:uppercase; letter-spacing:3px; font-size:13px; }
+    h1 { font-size:clamp(42px,7vw,78px); line-height:1.05; max-width:750px; margin:15px 0; }
+    .hero p { max-width:600px; color:#d5dbe5; font-size:18px; }
+    .btn { display:inline-block; margin-top:18px; border:0; border-radius:30px; padding:13px 23px; background:#ffb703; color:#111827; font-weight:bold; cursor:pointer; text-decoration:none; }
+    main { padding:65px 8%; } h2 { font-size:clamp(28px,4vw,42px); margin:0 0 12px; }
+    .intro { color:#b9c3d2; max-width:700px; margin-bottom:30px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:22px; }
+    .card { background:#1b2736; border:1px solid #2c3b4f; border-radius:18px; overflow:hidden; }
+    .card img { width:100%; height:185px; object-fit:cover; display:block; }
+    .card img, .tesla img { background:linear-gradient(135deg,#243449,#101722); color:transparent; }
+    .card-content { padding:20px; } .card h3 { margin:0 0 8px; color:#ffca45; } .card p { margin:0; color:#c5ceda; }
+    .facts { margin-top:65px; padding:30px; background:#1b2736; border-radius:18px; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:20px; }
+    .fact strong { display:block; font-size:28px; color:#ffb703; }
+    .quiz { margin-top:65px; padding:30px; border-radius:18px; background:#202f42; }
+    .quiz button { margin:8px 8px 0 0; border:1px solid #ffb703; border-radius:22px; padding:10px 17px; color:white; background:transparent; cursor:pointer; }
+    .quiz button:hover { background:#ffb703; color:#101722; }
+    .quiz button.correct-answer { background:#1f8a55; border-color:#1f8a55; color:white; }
+    .quiz button.wrong-answer { background:#9d3434; border-color:#9d3434; color:white; }
+    #answer { color:#ffca45; font-weight:bold; min-height:28px; margin-top:15px; }
+    footer { padding:25px 8%; text-align:center; color:#9eacbd; border-top:1px solid #2c3b4f; }
+
+    .tesla { margin-top:65px; display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px; align-items:center; background:#1b2736; border:1px solid #2c3b4f; border-radius:18px; overflow:hidden; }
+    .tesla img { width:100%; height:100%; min-height:300px; object-fit:cover; display:block; }
+    .tesla-text { padding:30px; }
+    .tesla-text ul { padding-left:20px; color:#c5ceda; margin:15px 0 0; }
+    .tesla-text li { margin-bottom:6px; }
+    .tesla.reverse img { order:2; }
+    .tesla + .tesla, .models-extra .tesla { margin-top:30px; }
+    .timeline { margin-top:65px; }
+    .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:18px; margin-top:25px; }
+    .step { background:#1b2736; border-left:4px solid #ffb703; border-radius:12px; padding:18px; }
+    .step strong { display:block; color:#ffb703; font-size:24px; }
+    .step span { color:#c5ceda; font-size:15px; }
+    .pros { margin-top:65px; }
+    .pros-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:25px; }
+    .pro { background:#202f42; border-radius:14px; padding:20px; }
+    .pro h3 { margin:0 0 6px; color:#ffca45; font-size:18px; }
+    .pro p { margin:0; color:#c5ceda; font-size:15px; }
+    @media(max-width:600px) { nav { padding:18px 6%; } nav a { margin-left:10px; font-size:12px; } header,main { padding-left:6%; padding-right:6%; } }
+  </style>
+</head>
+<body>
+  <header id="home" class="hero">
+    <nav><div class="logo">AUTO WORLD</div><div><a href="#models">Автомобілі</a><a href="#sport">Спорт</a><a href="#suv">SUV</a><a href="#tesla">Tesla</a><a href="#history">Історія</a><a href="#facts">Факти</a><a href="#quiz">Тест</a></div></nav>
+    <span class="eyebrow">Технології • швидкість • стиль</span>
+    <h1>Світ автомобілів</h1>
+    <p>Відкрий для себе дивовижний світ машин: їхню історію, сучасні технології та моделі, які надихають мільйони людей.</p>
+    <a class="btn" href="#models">Дослідити</a>
+  </header>
+  <main>
+    <section id="models">
+      <h2>Автомобілі, що надихають</h2>
+      <p class="intro">Кожен автомобіль має свій характер — від елегантного спортивного купе до потужного позашляховика.</p>
+      <div class="cards">
+        <article class="card"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" alt="Спортивний автомобіль"><div class="card-content"><h3>Спортивні авто</h3><p>Створені для драйву, швидкості та яскравих емоцій. Їх вирізняють потужні двигуни й аеродинамічний дизайн.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=80" alt="Позашляховик"><div class="card-content"><h3>Позашляховики</h3><p>Поєднують комфорт, простір і можливість подорожувати різними дорогами.</p></div></article>
+        <article class="card"><img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&w=900&q=80" alt="Електромобіль" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=900&q=80';"><div class="card-content"><h3>Електромобілі</h3><p>Сучасний напрям автомобільної індустрії: електричний двигун і технології для майбутнього.</p></div></article>
+      </div>
+    </section>
+    <section id="sport" class="tesla">
+      <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=80" alt="Спортивний автомобіль" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80';">
+      <div class="tesla-text">
+        <span class="eyebrow">Швидкість і драйв</span>
+        <h2>Спортивні автомобілі</h2>
+        <p class="intro" style="margin-bottom:0">Легкі, потужні й аеродинамічні машини, створені для максимального задоволення від водіння.</p>
+        <ul>
+          <li>Потужні двигуни та швидкий розгін</li>
+          <li>Низька посадка й аеродинамічний кузов</li>
+          <li>Легендарні марки: Ferrari, Porsche, Lamborghini</li>
+          <li>Часто використовують легкі матеріали, наприклад карбон</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="suv" class="tesla reverse">
+      <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1200&q=80" alt="Позашляховик на дорозі" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80';">
+      <div class="tesla-text">
+        <span class="eyebrow">Комфорт і пригоди</span>
+        <h2>Позашляховики</h2>
+        <p class="intro" style="margin-bottom:0">Високий кліренс і повний привід дозволяють почуватися впевнено і на асфальті, і на бездоріжжі.</p>
+        <ul>
+          <li>Великий салон і просторий багажник</li>
+          <li>Підвищена прохідність на ґрунті, снігу та піску</li>
+          <li>Відомі моделі: Jeep Wrangler, Land Rover Defender, Toyota Land Cruiser</li>
+          <li>Популярні для сімейних подорожей</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="tesla" class="tesla">
+      <img src="https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=1200&q=80" alt="Електромобіль Tesla" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80';">
+      <div class="tesla-text">
+        <span class="eyebrow">Електромобіль майбутнього</span>
+        <h2>Tesla</h2>
+        <p class="intro" style="margin-bottom:0">Американська компанія, заснована у 2003 році, яка зробила електромобілі популярними в усьому світі.</p>
+        <ul>
+          <li>Перша модель — спортивний Tesla Roadster (2008)</li>
+          <li>Відомі моделі: Model S, Model 3, Model X, Model Y</li>
+          <li>Власна мережа швидких зарядних станцій Supercharger</li>
+          <li>Автопілот та регулярні оновлення програмного забезпечення</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="history" class="timeline">
+      <h2>Історія автомобіля</h2>
+      <p class="intro">Ключові моменти, які змінили автомобільний світ.</p>
+      <div class="steps">
+        <div class="step"><strong>1886</strong><span>Карл Бенц створює Patent-Motorwagen — перший автомобіль з двигуном внутрішнього згоряння.</span></div>
+        <div class="step"><strong>1908</strong><span>Ford Model T починає масове виробництво автомобілів для звичайних людей.</span></div>
+        <div class="step"><strong>1997</strong><span>Toyota Prius — перший серійний гібрид, що здобув світову популярність.</span></div>
+        <div class="step"><strong>2008</strong><span>Tesla Roadster доводить, що електромобіль може бути швидким і цікавим.</span></div>
+      </div>
+    </section>
+
+    <section id="pros" class="pros">
+      <h2>Чому електромобілі?</h2>
+      <p class="intro">Основні переваги, через які їх обирає все більше людей.</p>
+      <div class="pros-grid">
+        <div class="pro"><h3>⚡ Динаміка</h3><p>Електродвигун видає максимальний момент одразу, тому розгін дуже різкий.</p></div>
+        <div class="pro"><h3>🌿 Екологічність</h3><p>Немає викидів вихлопних газів під час руху.</p></div>
+        <div class="pro"><h3>🔇 Тиша</h3><p>Електромобілі їдуть майже безшумно та комфортно.</p></div>
+        <div class="pro"><h3>🔧 Простіше обслуговування</h3><p>У моторі менше рухомих деталей, ніж у двигуна внутрішнього згоряння.</p></div>
+      </div>
+    </section>
+
+    <section id="facts" class="facts">
+      <div class="fact"><strong>1886</strong>Рік, який часто вважають роком народження автомобіля.</div>
+      <div class="fact"><strong>4 колеса</strong>Класична основа більшості легкових автомобілів.</div>
+      <div class="fact"><strong>EV</strong>Скорочення від англійського Electric Vehicle — електромобіль.</div>
+    </section>
+    <section id="quiz" class="quiz">
+      <h2>Перевір свої знання</h2><p>Як називається автомобіль, який рухається завдяки електродвигуну?</p>
+      <button onclick="checkAnswer(this, false)">Позашляховик</button>
+      <button onclick="checkAnswer(this, true)">Електромобіль</button>
+      <button onclick="checkAnswer(this, false)">Кабріолет</button>
+      <div id="answer" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer>Створено: Костецький Марк, 11-А клас, 2026</footer>
+  <script>
+    function checkAnswer(button, correct) {
+      const buttons = document.querySelectorAll('.quiz button');
+      buttons.forEach(item => {
+        item.classList.remove('correct-answer', 'wrong-answer');
+        item.disabled = true;
+      });
+
+      const correctButton = Array.from(buttons).find(item =>
+        item.textContent.trim() === 'Електромобіль'
+      );
+      correctButton.classList.add('correct-answer');
+
+      if (correct) {
+        document.getElementById('answer').textContent =
+          'Правильно! Чудова робота! Електромобіль працює завдяки електродвигуну.';
+      } else {
+        button.classList.add('wrong-answer');
+        document.getElementById('answer').textContent =
+          'Не зовсім правильно. Правильна відповідь — «Електромобіль».';
+      }
+    }
+  </script>
+</body>
+</html>
